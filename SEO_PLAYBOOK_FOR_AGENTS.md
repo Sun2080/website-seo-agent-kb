@@ -1,7 +1,7 @@
 # SEO Playbook for External Agents
 
 > 给其他网站项目的 agent 使用：从 `seo.cn` 学习 SEO 方法，而不是复制本站内容。
-> Last reviewed: 2026-04-24.
+> Last reviewed: 2026-04-28.
 
 ## 0. 使用方式
 
@@ -202,7 +202,7 @@ Meta description：
 性能：
 
 - 关注真实用户 75 分位。
-- Core Web Vitals 目标：LCP <= 2.5s，INP <= 200ms，CLS <= 0.1。
+- Core Web Vitals 目标：LCP ≤ 2.5s，INP ≤ 200ms，CLS ≤ 0.1。
 - 优先优化首屏图片、字体加载、长任务、第三方脚本和布局尺寸预留。
 
 ## 9. AI 搜索与 AI 内容
@@ -285,7 +285,7 @@ AI 时代的 SEO 重点不是“让文字像 AI 能读”，而是让实体、�
 - [Robots.txt introduction](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
 - [Sitemaps overview](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
 - [Control your snippets in search results](https://developers.google.com/search/docs/appearance/snippet)
-- [Introduction to structured data markup](https://developers.google.com/search/docs/guides/intro-structured-data)
+- [Introduction to structured data markup](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)
 - [Core Web Vitals thresholds](https://web.dev/articles/defining-core-web-vitals-thresholds)
 - [Largest Contentful Paint](https://web.dev/articles/lcp)
 - [Interaction to Next Paint](https://web.dev/articles/inp)

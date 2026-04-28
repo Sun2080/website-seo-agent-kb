@@ -1,8 +1,8 @@
 # site_profile.md · 当前目标网站档案与 `Sun2080/seo` 方法迁移规则
 
-> 适用场景：在 VSCode / Codex / 其它代码 agent 中开发任意网站项目时加载。  
-> 本文件不是 `seo.cn` 的站点档案；它是“当前目标网站”的档案模板和执行规则。  
-> `https://github.com/Sun2080/seo` 是 SEO 方法参考仓库，不是当前要优化的目标网站。  
+> 适用场景：在 VSCode / Codex / 其它代码 agent 中开发任意网站项目时加载。
+> 本文件不是 `seo.cn` 的站点档案；它是“当前目标网站”的档案模板和执行规则。
+> `https://github.com/Sun2080/seo` 是 SEO 方法参考仓库，不是当前要优化的目标网站。
 > Last reviewed: 2026-04-28
 
 ---
@@ -414,7 +414,7 @@ P3 增强项：
 
 ## 8. 当前目标项目档案
 
-> 这一章由 agent 在具体网站项目中补全。  
+> 这一章由 agent 在具体网站项目中补全。
 > 不知道就写 `unknown`；需要人确认就写 `needs_human_input`；不要猜。
 
 ### 8.1 项目身份
@@ -1045,5 +1045,4 @@ AGENTS.md
 - External agent playbook: `https://github.com/Sun2080/seo/blob/main/SEO_PLAYBOOK_FOR_AGENTS.md`
 - Machine-facing repo rules: `https://github.com/Sun2080/seo/blob/main/AGENTS.md`
 - Google Search Central: `https://developers.google.com/search/docs`
-- web.dev Core Web Vitals: `https://web.dev/vitals/`
-
+- web.dev Core Web Vitals: `https://web.dev/articles/vitals`

@@ -1,7 +1,7 @@
 # website_agent_runtime_kb.md
 
-版本：2026-04-28  
-用途：网站建设类 agent 的常驻上下文。用于写页面、改组件、做信息架构、写文案、审查代码、生成落地页、维护内容站。  
+版本：2026-04-28
+用途：网站建设类 agent 的常驻上下文。用于写页面、改组件、做信息架构、写文案、审查代码、生成落地页、维护内容站。
 原则：这是判断框架，不是固定模板。它给 agent 默认优先级、质量底线和自检方法，但不限制版式、语言、视觉和实现方案。
 
 ---
@@ -375,7 +375,7 @@ ARIA 使用原则：
 
 - `hero_click_signup`；
 - `pricing_click_plan_pro`；
-- `docs_copy_code`; 
+- `docs_copy_code`；
 - `form_submit_contact`。
 
 ---

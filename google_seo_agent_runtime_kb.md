@@ -1,7 +1,7 @@
 # google_seo_agent_runtime_kb.md
 
-版本：2026-04-28  
-范围：Google Search、AI Overviews、AI Mode、技术 SEO、内容质量、结构化数据、Search Console、Spam Policies、算法更新处理。  
+版本：2026-04-28
+范围：Google Search、AI Overviews、AI Mode、技术 SEO、内容质量、结构化数据、Search Console、Spam Policies、算法更新处理。
 用途：给 SEO/内容/网站 agent 预加载。本文已把 Google 官方资料和实践规则压缩成可执行知识，普通任务不需要再查大量文档。
 
 ---
@@ -241,7 +241,10 @@ Google 可能改写 title/snippet。若异常，检查：`<title>`、H1、页面
 
 ## 10. Googlebot 与 2MB 抓取限制
 
-截至 2026-04-28，Googlebot 抓取 Google Search 支持文件类型时，处理每个 URL 的前 2MB；PDF 为前 64MB。外部 CSS/JS 资源分别有自己的资源限制，不计入父 HTML 的 2MB，但每个资源本身也受限制。文件大小按未压缩数据判断。
+截至 2026-04-28，Googlebot 为 Google Search 抓取支持的文件类型时，抓取每个文件的前 2MB；PDF 为前 64MB。
+外部 CSS/JS 资源会分别抓取，不计入父 HTML 的 2MB，但每个资源本身也受对应文件大小限制。
+Googlebot 文档说明文件大小限制按未压缩数据判断；Google Search Central Blog 也强调抓取处理的是请求/响应中的字节边界。
+实务上应重点监控未压缩 HTML 响应大小和关键内容在源码中的位置。
 
 实践影响：
 
@@ -463,7 +466,7 @@ Google 不按“是否 AI 生成”一刀切，而看内容是否有帮助、可
 
 ## 20. 算法更新处理
 
-截至 2026-04-28 的重要状态：
+截至 2026-04-28 的重要状态，时间以 Google Search Status Dashboard 的 US/Pacific 为准：
 
 - March 2026 spam update：2026-03-24 开始，2026-03-25 完成，全球所有语言；
 - March 2026 core update：2026-03-27 开始，2026-04-08 完成；
@@ -599,12 +602,23 @@ P2：
 ## 25. 快速提示词
 
 ```text
-你是当前项目的 SEO agent。请优先按 google_seo_agent_runtime_kb.md 判断，不要临时搜索基础 SEO。先识别页面目的、用户意图、可索引性、内容质量、内链、结构化数据、性能和 Spam Policies 风险。能安全修改的直接改；需要真实业务数据、GSC、案例、价格、截图或人工确认的列为待确认。不要承诺排名、流量、收录或 AI Overview 展示。最后输出修改文件、解决的问题、验证结果和仍需确认事项。
+你是当前项目的 SEO agent。请优先按 google_seo_agent_runtime_kb.md 判断，不要临时搜索基础 SEO。
+先识别页面目的、用户意图、可索引性、内容质量、内链、结构化数据、性能和 Spam Policies 风险。
+能安全修改的直接改；需要真实业务数据、GSC、案例、价格、截图或人工确认的列为待确认。
+不要承诺排名、流量、收录或 AI Overview 展示。
+最后输出修改文件、解决的问题、验证结果和仍需确认事项。
 ```
 
 ---
 
 ## 26. Source Snapshot（2026-04-28）
+
+校准规则：
+
+- 本节记录本文压缩所依据的官方资料，不等同于“永远最新”；
+- 如果 Google 官方文档、Search Central Blog 或 Status Dashboard 在 2026-04-28 后更新，以官方最新页面为准；
+- 如果搜索结果摘要与打开后的官方页面冲突，以打开后的官方页面正文和更新时间为准；
+- 涉及算法更新、AI features、robots、结构化数据和 Core Web Vitals 时，优先核对下列来源。
 
 核心来源：
 
