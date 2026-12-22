@@ -2,7 +2,7 @@
 
 用途：给新网站项目的 agent 读取本仓库、吸收通用知识，并固化到目标项目记忆。
 知识库：`https://github.com/Sun2080/website-seo-agent-kb`
-版本：2026-12-23
+版本：2026-12-23 · 2.1
 
 ---
 
@@ -118,7 +118,7 @@ do_not:
 7. SEO 改动要检查抓取、索引、canonical、schema、内链。
 8. AdSense/广告相关改动要检查内容优先、误点风险、CLS、隐私/同意提示。
 9. 运行项目已有验证。
-10. 若发现共享知识库过期，记录冲突点，回到本仓库集中更新。
+10. 遇到真实共享规则缺陷按 [反馈规范](.agents/skills/website-seo/references/feedback.md) 记录候选；授权写入时追加项目 docs/seo-feedback.md，正常授权提交时同步；只读任务仅报告。维护者核实后集中更新，不能在单项目私自扩张规则。
 
 ---
 

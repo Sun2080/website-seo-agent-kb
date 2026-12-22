@@ -45,6 +45,7 @@ knowledge:
   kb_version_or_commit: unknown
   authoritative_source_urls: [unknown]
   last_verified: unknown
+  feedback_file: docs/seo-feedback.md # 有真实候选且授权写入时才创建
 ```
 
 首次接入：只读查项目事实，列未确认项，保留原 AGENTS.md。不能把用户还未确定的价格、上线日期、域名、国家、流量或目标记为既定事实。
