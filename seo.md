@@ -1,6 +1,6 @@
 # seo.md
 
-版本：2026-04-28
+版本：2026-12-23（重点复核 Googlebot、结构化数据、AI 搜索和数据诊断；其他基础原则延续原版）
 职责：Google 搜索流量知识。提供 SEO 事实、红线、诊断流程。
 不负责：通用 UI、项目事实、广告布局、执行提示词。
 
@@ -8,9 +8,9 @@
 
 ## 0. 使用边界
 
-网站 agent 默认按本文判断基础 SEO，不临时搜索 Google 文档或行业资料。
+稳定基础知识优先使用本文；涉及当前功能、限制、政策、变更或事实判断时查最新官方原文，不把旧知识库当成实时事实。
 
-允许外查：用户要求最新；需要 GSC/Analytics/日志/SERP/源码；涉及法律或平台政策；本文与项目事实冲突。
+需要外查：用户要求最新；需要 GSC/Analytics/日志/SERP/源码；涉及法律、平台政策、具体技术限制；本文与项目事实冲突。无真实站点数据时写 unknown，不猜搜索量、排名或流量。
 
 怀疑本文过期：记录冲突点、链接、日期，回到本仓库集中更新。
 
@@ -102,7 +102,7 @@ E-E-A-T 是质量自查，不是单一排名分数。Trust 最重要。
 - Cluster 回链 Hub。
 - Cluster 之间上下文互链。
 - 锚文本说明目标页价值。
-- 新内容发布时，从至少 2 个相关旧页面加入口。
+- 新内容发布时，从相关且适合的页面加自然入口；无硬性链接数量。
 - 重要页面不要只靠 sitemap 被发现。
 - 孤立页面补进导航、Hub、相关文章或 sitemap。
 - 不堆无关“相关阅读”。
@@ -135,9 +135,9 @@ E-E-A-T 是质量自查，不是单一排名分数。Trust 最重要。
 
 Googlebot 文件大小：
 
-- 截至 2026-04-28，Googlebot 为 Google Search 抓取支持文件类型时，抓取每个文件前 2MB；PDF 为前 64MB。
+- Googlebot 用于 Google Search 时，常规资源上限为首 2 MB（包含 HTTP 响应头），PDF 为 64 MB；2026-10-29 官方澄清响应头口径。超过限制不等于整页拒绝，后续字节可能未被处理。
 - CSS/JS 分别抓取，不计入父 HTML 的 2MB，但每个资源本身也受限制。
-- 文件大小按未压缩数据判断。
+- 不要靠传输压缩绕过抓取预算；区分未压缩内容和网络传输大小，参考官方说明。
 - 关键元素尽早出现：title、meta、canonical、主内容、主要内链、结构化数据。
 
 ---
@@ -149,7 +149,8 @@ Canonical：
 - 每个可索引页面指向首选 URL。
 - canonical 目标应 200、可索引、有内容。
 - 不要全站 canonical 到首页。
-- 多语言/多地区不要用 canonical 混掉不同语言意图。
+- 多语言/多地区按真实等价关系设计 canonical 和互相对应的 hreflang；不能把不同语言页面一概 canonical 到默认语言。Google 最终可能选择不同 canonical，声明不等于实际索引选择。
+- 分页、筛选、排序、站内搜索先判断是否有独立用户任务、内容和需求；不把每种参数组合自动放入索引。
 
 Sitemap：
 
@@ -178,7 +179,7 @@ Schema：
 - 不标记虚假评价、不可见 FAQ、无关实体、过期信息。
 - 用 Rich Results Test、Schema Markup Validator、GSC 验证。
 
-常见类型：`Article` / `TechArticle`、`BreadcrumbList`、`FAQPage`、`Product`、`Organization` / `WebSite`、`Person`、`VideoObject`、`SoftwareApplication`。
+按当前 Google 搜索呈现文档选择确实适用的类型，如 `Article`、`BreadcrumbList`、`Product`、`VideoObject`、`SoftwareApplication`。schema.org 合法类型不等于 Google 富结果资格。2026-05-07 起 Google 不再展示 FAQ 富结果，随后删除相关文档；保留对用户有用的 FAQ，不为这个富结果新加 `FAQPage`。
 
 图片/视频：重要图片用 `<img>` 或 `<picture>`；文件名、alt、caption、上下文说明意义；设置尺寸；关键图片可允许 `max-image-preview:large`；真实可见视频可用 `VideoObject`。
 
@@ -188,16 +189,13 @@ CWV：关注真实用户 75 分位。LCP ≤ 2.5s，INP ≤ 200ms，CLS ≤ 0.1�
 
 ## 8. AI Features
 
-截至 2026-04-28：AI Overviews / AI Mode 没有额外 SEO 要求，也没有专用捷径。基础 SEO 仍适用。
+截至 2026-12-23 查阅 Google 12 月版 AI 搜索优化指南：
 
-- 支持链接通常需要页面可发现、可抓取、可索引，并允许 Search snippet 展示。
-- 没有 AI 专用 schema、AI meta、AI sitemap。
-- `llms.txt` 可给部分 AI 工具参考，不是 Google Search 必要文件。
-- AI Mode / AI Overviews 可能 query fan-out；页面应覆盖主问题、子问题、比较、例外、限制、步骤、FAQ。
-- GSC 中 AI 功能流量通常进入 Web search type。
-- `noindex` 阻止进入搜索结果。
-- `nosnippet`、`data-nosnippet`、`max-snippet` 会限制 Search 与 AI 功能预览。
-- `Google-Extended` 与 Search 展示不是一回事。
+- 基础 SEO 与独特、实用、准确的非同质化内容仍是核心。AI 展示需要可索引、有摘要资格；当前指南还列出 Search Console 的生成式 AI 功能纳入设置，是否可见以实际账号为准。控制展示属于业务策略，不擅自切换。
+- Google Search 不使用 `llms.txt` 作为特殊优化信号；其他服务是否用它需单独查证。没有专用 AI schema、AI sitemap；不为了所谓 GEO 强拆内容或大量生成同义关键词页。
+- 让页面提供真实工具、来源、例子、独有数据或经验。能用现有页面完整回答的意图不拆成多个薄页。
+- 若 Search Console 提供生成式 AI 性能报告和 Insights，核对实际报告维度、覆盖范围和日期再分析；不可用即 unknown，不能用 Web 总点击推算 AI 专属流量，也不跨报表重复相加。
+- `noindex`、摘要控制、AI 功能控制及 Google-Extended 的适用范围不同；按最新官方说明核对具体效果，不用单一开关代替全部控制。
 
 ---
 
@@ -226,17 +224,12 @@ AI 内容：AI 可辅助研究、提纲、初稿、代码示例、翻译、检�
 4. 查技术：noindex、robots、canonical、状态码、渲染、sitemap。
 5. 查内容：过期、意图不匹配、竞争内容更好、标题摘要异常。
 6. 查需求：Google Trends、季节性、品牌热度。
-7. rollout 期间不大规模改动。
+7. rollout 期间避免无证据的大规模优化；明确的生产问题、安全或可访问性问题仍应处理。
 8. 输出诊断，不急于一次改全站。
 
-截至 2026-04-28，时间以 Google Search Status Dashboard 的 US/Pacific 为准：
+算法更新日期以 [Google Search Status Dashboard](https://status.search.google.com/) 当期记录为准。Core update 不等于站点被处罚。完成后通常先观察至少一周，再结合相同时间范围、查询、页面、地区和设备分段判断；不要把相关性说成因果。报表缺失、数据延迟、未披露查询都不是零流量。站点改版应记录真实上线时间，验证旧 URL 与内容等价的目标和 HTTP 跳转链，拒绝无关批量跳转。
 
-- March 2026 spam update：2026-03-24 开始，2026-03-25 完成。
-- March 2026 core update：2026-03-27 开始，2026-04-08 完成。
-- February 2026 Discover update：2026-02-05 开始，2026-02-27 完成，美国英语用户先行。
-- Googlebot 2MB 抓取说明：官方文档 2026-02-03 更新，2026-03-31 Blog 进一步解释。
-
-Core update：不是站点惩罚。完成后至少观察 7 天，结合 GSC 判断。不要找“一个修复按钮”，审视内容质量、意图匹配、体验和信任。
+业务衡量：搜索展示、点击、真实用户完成任务、购买或询盘分别记录；不能用排名、点击或点击率代替收入。
 
 ---
 
@@ -247,3 +240,14 @@ Core update：不是站点惩罚。完成后至少观察 7 天，结合 GSC 判�
 事件触发：Google Core/Spam update 开始或完成；Search Central 更新 AI features、Spam Policies、Googlebot、robots、结构化数据、Search Console、Core Web Vitals。
 
 不建议周更：基础变化不高，易产生无意义 diff 和上下文噪音。
+
+
+## 12. 官方依据与验收入口
+
+- [Google 文档变更记录](https://developers.google.com/search/updates)
+- [AI 搜索优化指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Googlebot](https://developers.google.com/search/docs/crawling-indexing/googlebot) / [字节限制的说明及 10 月更正](https://developers.google.com/search/blog/2026/03/crawler-blog-post)
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials) / [Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [指定 canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) / [URL 迁移](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+- [Search Console 搜索效果](https://support.google.com/webmasters/answer/7042828)
+- 交付门槛见 [可复用 Skill 的检查规范](.agents/skills/website-seo/references/acceptance.md)。

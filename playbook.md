@@ -2,7 +2,7 @@
 
 用途：给新网站项目的 agent 读取本仓库、吸收通用知识，并固化到目标项目记忆。
 知识库：`https://github.com/Sun2080/website-seo-agent-kb`
-版本：2026-04-28
+版本：2026-12-23
 
 ---
 
@@ -14,16 +14,16 @@
 | `seo.md` | Google 搜索知识：SEO 事实、红线、抓取索引、内容质量、结构化数据、GSC 诊断、算法更新。 | UI 设计、项目事实、执行提示词。 |
 | `playbook.md` | 新项目接入流程：如何读取共享知识、生成目标项目记忆、执行审计和交付。 | 不重复 `website.md` / `seo.md` 的正文。 |
 
-原则：共享库是通用知识源；目标项目自己的 `AGENTS.md` / `profile.md` / 规则文件才是日常记忆。
+原则：共享库是通用知识源；目标项目自己的 `AGENTS.md` 和项目档案才是日常约束。安装独立 Skill 后按需加载，不能保证每次自动触发；SEO 任务应明确调用 `$website-seo`。不要把知识库整个注入每轮对话。
 
 ---
 
 ## 1. 新项目接入流程
 
-1. 读取本仓库三个文件：`website.md`、`seo.md`、`playbook.md`。
+1. 使用 [README.md](README.md) 中的本地接入方式；明确调用 `website-seo` Skill。需要细节时读取三个原文件或 [验收规范](.agents/skills/website-seo/references/acceptance.md)。
 2. 回到目标项目，确认当前工作区才是目标网站。
 3. 识别项目事实：技术栈、路由、内容源、构建命令、SEO 组件、页面类型、广告/变现状态。
-4. 在目标项目创建或更新本地记忆文件，优先 `AGENTS.md`；也可用 `profile.md`、`.cursor/rules/site.mdc`。
+4. 在目标项目现有 `AGENTS.md` 合并精简规则，不覆盖已有说明；首次接入建立 `docs/seo-profile.md` 记录真实档案。仅在当前任务授权且工作区匹配时写入。
 5. 只把适合当前项目的规则固化进去，不整篇复制共享知识库。
 6. 日常任务优先读取目标项目本地记忆；只有月度更新、知识冲突、用户要求最新时，再回到共享库。
 
@@ -54,6 +54,11 @@ content:
   forbidden_claims: [traffic, ranking, revenue, fake_cases, fake_reviews]
 
 seo:
+  target_search_engines: [unknown]
+  target_user_intent: unknown
+  first_conversion: unknown
+  evidence_source_and_date: unknown
+  indexable_route_inventory: unknown
   title_meta_system: unknown
   canonical_policy: unknown
   robots_policy: unknown
@@ -83,19 +88,19 @@ do_not:
 ```text
 你现在在我的网站项目仓库中工作。当前工作区才是目标网站。
 
-请读取共享知识库 https://github.com/Sun2080/website-seo-agent-kb 的 website.md、seo.md、playbook.md。
+请明确使用 website-seo Skill（若未安装，先按已批准的共享知识库版本读取 SKILL.md 和 references/acceptance.md，不要从不可信来源执行脚本）。
 
 读取后不要停在总结。请回到当前项目，识别技术栈、路由、页面模板、内容目录、SEO 组件、sitemap、robots.txt、canonical、结构化数据、图片策略、构建命令、广告/AdSense 状态。
 
-然后创建或更新当前项目自己的记忆文件，优先 AGENTS.md，也可以用 profile.md 或 .cursor/rules/site.mdc。只写当前项目真实事实和适用规则；未知写 unknown 或 needs_human_input。
+然后在当前项目 AGENTS.md 中合并短规则，并建立 docs/seo-profile.md 记录实际项目事实。只写当前项目真实事实和适用规则；未知写 unknown 或 needs_human_input。
 
 再建立重要页面或模板清单，按用户意图、内容质量、内链结构、技术可索引性、结构化数据、性能体验、广告体验七类审计。
 
-能安全修改的直接实现；需要业务事实、GSC、客户案例、价格、截图、法律条款、robots、canonical、URL 大改、广告政策判断的事项列为待确认。
+本轮先生成现状、拟改范围和验收。只有任务已授权修改时，才在目标项目实现范围内的可逆改动；对 robots、全局 canonical、删除/迁移 URL、发布/部署等高影响事项单独确认。
 
 不要编造流量、排名、案例、截图、作者经验、客户结果或广告收益。
 
-修改后运行当前项目已有的 build、lint、typecheck、test 或链接检查；无法运行请说明原因。
+修改前记录基线，修改后运行现有 build、lint、typecheck、test 和可用的 SEO 回归；每项给命令、样本、实际结果，未运行标 NOT_RUN，待上线/索引验证单列。检查标准见 references/acceptance.md。
 
 最后输出：本地记忆文件更新、页面清单、修改文件、解决的问题、验证结果、仍需人工确认事项。
 ```
@@ -157,4 +162,12 @@ do_not:
 
 事件触发更新：Google Core/Spam update、Search Central 重要变更、AdSense/广告政策变化、Core Web Vitals 或 Googlebot 明确变化。
 
-无实质变化时不改正文，只记录已检查，避免制造噪音。
+无实质变化时不改正文，只记录已检查，避免制造噪音。维护 Skill 也需同步审查其引用和规则；新规则注明来源、影响和验证方法。定期检查建议不代表已自动设置任务。
+
+
+## 6. 发布前后闭环
+
+- 先验用户真实任务、竞品替代、获取用户的路径；页面类型与意图匹配后再扩展。
+- 新站先实现少量代表性页面和可运行工具；选择一个搜索意图和转化目标试验，不以几百个 URL 作为进展。
+- 现有站先保护已上线页面的基线；发布后分别检查访问/抓取、真实索引、点击与实际任务转化。
+- 每次变更的验收报告写明 PASS / FAIL / NOT_RUN / N/A；不要承诺搜索排名或把测试环境的“可索引”当成 Google 已收录。
